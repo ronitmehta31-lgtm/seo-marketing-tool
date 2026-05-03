@@ -11,47 +11,67 @@ git branch -M main
 git push -u origin main
 ```
 
-## GitHub Repository Setup
+## GitHub Repository Setup ✅
 
-1. Create a new repository on GitHub at github.com/new
-2. Name it: `seo-marketing-tool`
-3. Add description: "Comprehensive SEO marketing automation tool with AI capabilities"
-4. Choose your visibility (Public/Private)
-5. Do NOT initialize with README, .gitignore, or license (we have them)
-6. Copy the repository URL
-7. Replace the URL in the commands above
+Repository created successfully at: https://github.com/ronitmehta31-lgtm/seo-marketing-tool
 
-## Vercel Deployment Setup
+Code has been pushed to GitHub main branch.
 
-1. Visit https://vercel.com and sign in with GitHub
-2. Click "New Project"
-3. Select "Import Git Repository"
-4. Search for and select your `seo-marketing-tool` repository
-5. Configure project:
-   - **Framework**: Other (Monorepo with Node.js)
+## 🚀 Recommended Deployment: Vercel (Frontend) + Railway (Backend)
+
+This is the best approach for your monorepo architecture.
+
+### Frontend on Vercel
+
+1. Visit https://vercel.com/new
+2. Sign in with GitHub
+3. Select `seo-marketing-tool` repository
+4. Configure:
+   - **Root Directory**: `frontend`
+   - **Framework**: Vite
    - **Build Command**: `npm run build`
-   - **Output Directory**: `frontend/dist`
+   - **Output Directory**: `dist`
+5. Add Environment Variables:
+   - `VITE_API_URL`: Leave blank initially
+6. Click "Deploy"
+
+### Backend on Railway
+
+1. Visit https://railway.app
+2. Create new project
+3. "Deploy from GitHub"
+4. Select your `seo-marketing-tool` repository
+5. In Service settings:
+   - **Root Directory**: `backend`
+   - **Start Command**: `npm start`
 6. Add Environment Variables:
    - `OPENAI_API_KEY`: Your OpenAI API key
    - `MONGODB_URI`: Your MongoDB connection string
    - `JWT_SECRET`: Generate a secure random string
    - `GOOGLE_API_KEY`: Your Google API key (optional)
-   - `VITE_API_URL`: Set to your Vercel production URL after deployment
-7. Click "Deploy"
+   - `BACKEND_PORT`: 5000
+7. Deploy and copy the Railway URL
 
-## Environment Variables for Vercel
+### Link Frontend & Backend
 
-After initial deployment, go to Project Settings → Environment Variables and add:
-- Production: Set all environment variables
-- Preview: Same as production
-- Development: Same as production (for local testing)
+1. Go back to Vercel project settings
+2. Environment Variables
+3. Update/Add `VITE_API_URL`: `https://your-railway-backend-url.railway.app`
+4. Redeploy the frontend
 
-## GitHub Secrets (Optional - for CI/CD)
+## Alternative: All on Railway
 
-Add these to your GitHub repository Settings → Secrets:
-- `MONGODB_URI`
-- `OPENAI_API_KEY`
-- `JWT_SECRET`
-- `GOOGLE_API_KEY`
+- Deploy both frontend and backend on Railway
+- See [DEPLOYMENT-GUIDE.md](DEPLOYMENT-GUIDE.md) for detailed instructions
 
-This allows automated deployments to Vercel.
+## Environment Variables Needed
+
+Backend requires:
+- `OPENAI_API_KEY` - OpenAI API key
+- `MONGODB_URI` - MongoDB connection string
+- `JWT_SECRET` - Secure random string
+- `GOOGLE_API_KEY` - (optional) Google API key
+- `BACKEND_PORT` - 5000
+
+Frontend requires:
+- `VITE_API_URL` - Backend URL
