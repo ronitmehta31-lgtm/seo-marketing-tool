@@ -1,0 +1,22 @@
+{
+  "name": "seo-cli-tool",
+  "version": "1.0.0",
+  "description": "SEO Tool Command Line Interface",
+  "type": "module",
+  "bin": {
+    "seo-cli": "./src/bin/cli.js"
+  },
+  "scripts": {
+    "start": "node src/bin/cli.js",
+    "dev": "node src/bin/cli.js"
+  },
+  "keywords": ["seo", "cli", "tool"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.0.0",
+    "axios": "^1.4.0",
+    "chalk": "^5.3.0",
+    "ora": "^7.0.1"
+  }
+}
