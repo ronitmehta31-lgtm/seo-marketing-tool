@@ -1,0 +1,22 @@
+{
+  "name": "seo-marketing-tool",
+  "version": "1.0.0",
+  "description": "Comprehensive SEO marketing automation tool with AI capabilities",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run dev:backend",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:cli": "cd cli && npm run dev",
+    "start": "cd backend && npm start",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test"
+  },
+  "keywords": ["seo", "marketing", "automation", "ai", "backlinks", "keyword-research"],
+  "author": "",
+  "license": "MIT"
+}
